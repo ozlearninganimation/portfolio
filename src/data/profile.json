@@ -1,0 +1,27 @@
+{
+  "name": "Motion Graphic & 2D Animator",
+  "title": "2D Animator & Motion Graphic Designer",
+  "tagline": "Biến ý tưởng thành những chuyển động đồ họa 2D sống động & có cảm xúc.",
+  "bio": "Tôi là một 2D Animator & Motion Designer với đam mê tạo ra các sản phẩm hình ảnh chuyển động mượt mà, sáng tạo. Chuyên sâu về 2D Character Animation, Commercial Motion Graphics, Kinetic Typography và UI Micro-Interactions.",
+  "showreelUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+  "email": "designer.motion2d@gmail.com",
+  "location": "TP. Hồ Chí Minh, Việt Nam",
+  "experienceYears": "5+ năm kinh nghiệm",
+  "cvUrl": "#",
+  "skills": [
+    { "name": "After Effects", "level": "95%", "category": "Motion Graphics" },
+    { "name": "Illustrator", "level": "90%", "category": "Vector Design" },
+    { "name": "Spine 2D", "level": "85%", "category": "Character Rigging" },
+    { "name": "Photoshop", "level": "85%", "category": "Concept & Asset" },
+    { "name": "Premiere Pro", "level": "80%", "category": "Video Editing" },
+    { "name": "Cinema 4D / Blender", "level": "70%", "category": "3D Motion Basis" }
+  ],
+  "socials": {
+    "behance": "https://www.behance.net",
+    "artstation": "https://www.artstation.com",
+    "vimeo": "https://vimeo.com",
+    "youtube": "https://youtube.com",
+    "linkedin": "https://linkedin.com",
+    "instagram": "https://instagram.com"
+  }
+}

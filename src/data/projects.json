@@ -1,0 +1,80 @@
+[
+  {
+    "id": "ueno-motion-ident",
+    "title": "Ueno Creative Motion Ident",
+    "category": "Motion Graphics",
+    "hoverPreview": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcDIzaXZhYjYwZ3RmbTVkMnhwbHJpdXBocjZzeGFmMWV5am1jODBhOSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26tn33aiTi1jkl6H6/giphy.gif",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "description": "Thực hiện bộ nhận diện chuyển động 2D cho thương hiệu Ueno Agency, tập trung vào nhịp điệu đồ họa mượt mà, kỹ thuật typography kinetic và màu sắc tương phản cao.",
+    "client": "Ueno Studio",
+    "role": "Lead Motion Designer & Animator",
+    "tools": ["After Effects", "Illustrator", "Cinema 4D"],
+    "featured": true,
+    "year": "2025"
+  },
+  {
+    "id": "explainer-cyber-bot",
+    "title": "CyberBot 2D Explainer Video",
+    "category": "2D Animation",
+    "hoverPreview": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZtNHRlaGlqNmsxZXE1OW42OHJraWF3NmtyenFnOWVmdjkyZTNkZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0HlTy9x8yA60Wf5u/giphy.gif",
+    "videoUrl": "https://player.vimeo.com/video/76979871",
+    "description": "Video diễn giải 2D phong cách Cyberpunk minh họa giải pháp trí tuệ nhân tạo. Thực hiện vẽ Character Rigging, Storyboard và Diễn hoạt nhân vật bằng Spine 2D & After Effects.",
+    "client": "TechCorp Global",
+    "role": "2D Character Animator",
+    "tools": ["Spine 2D", "After Effects", "Photoshop"],
+    "featured": true,
+    "year": "2025"
+  },
+  {
+    "id": "commercial-neon-rush",
+    "title": "Neon Rush Commercial Bumpers",
+    "category": "Commercials",
+    "hoverPreview": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExanJ1YndlbmZkNWpscGtrNmM5Y2o2N3Fwd3VreWgxeHN2OHdrcnduYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3o7TKTDn976rzVgky4/giphy.gif",
+    "videoUrl": "https://www.youtube.com/embed/ScMzIvxBSi4",
+    "description": "Quảng cáo TVC ngắn 15s cho thương hiệu nước uống thể thao. Kết hợp 2D Cell Animation hòa quyện với đồ họa Vector Kinetic sống động.",
+    "client": "RedBull Media",
+    "role": "Motion Designer",
+    "tools": ["After Effects", "Animate CC", "Premiere"],
+    "featured": true,
+    "year": "2024"
+  },
+  {
+    "id": "character-walk-cycle",
+    "title": "Fantasy Character Animation Series",
+    "category": "2D Animation",
+    "hoverPreview": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExdWc0bndra2l3MTh3MWpsaGg0OHhrYnFlMWtsZ2g1NDkwdXZhYzJtbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3oKIPnAiaMCws8nOsE/giphy.gif",
+    "videoUrl": "https://player.vimeo.com/video/148751763",
+    "description": "Chuỗi animation ngắn diễn tả chuyển động hoạt hình 2D truyền thống (Frame by frame animation), biểu cảm nhân vật chi tiết và Physics mượt mượt.",
+    "client": "Indie Game Studio",
+    "role": "2D Animator",
+    "tools": ["Photoshop", "Spine 2D", "After Effects"],
+    "featured": false,
+    "year": "2024"
+  },
+  {
+    "id": "ui-motion-dashboard",
+    "title": "Fintech App UI Micro-Interactions",
+    "category": "Motion Graphics",
+    "hoverPreview": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNG12bm1wMHY5b2xsaTRxbWV5MW12Ym9oanUxeXZtbWVscHFudmx1eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l41K3tOKuMquVqCv6/giphy.gif",
+    "videoUrl": "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    "description": "Thiết kế các hiệu ứng chuyển động tương tác (UI Motion & Lottie animations) cho ứng dụng tài chính ngân hàng, giúp trải nghiệm người dùng sống động.",
+    "client": "FinPay Vietnam",
+    "role": "UI Motion Designer",
+    "tools": ["After Effects", "Lottie / Bodymovin", "Figma"],
+    "featured": false,
+    "year": "2025"
+  },
+  {
+    "id": "music-video-title-sequence",
+    "title": "Astral Journey Title Sequence",
+    "category": "Motion Graphics",
+    "hoverPreview": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnFkMm4xNWtwMXk4OTZza3cyaWdybndldTFpaGxsbzFubndrbmVqMyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/xT0xeJpnrWC4XWblEk/giphy.gif",
+    "videoUrl": "https://player.vimeo.com/video/76979871",
+    "description": "Đoạn Intro mở đầu cho Music Video âm nhạc độc lập. Sử dụng kỹ thuật Liquid 2D Animation hòa trộn hiệu ứng ánh sáng Neon Glow.",
+    "client": "Astral Records",
+    "role": "Art Director & Motion Animator",
+    "tools": ["After Effects", "Illustrator", "Blender"],
+    "featured": true,
+    "year": "2024"
+  }
+]
