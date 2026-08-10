@@ -16,7 +16,7 @@ export default function Hero({ onOpenShowreel }) {
         </div>
 
         <h1 className="hero-headline">
-          Kể câu chuyện qua từng <br />
+          Kể câu chuyện qua từng <br className="desktop-br" />
           <span className="gradient-text">Chuyển Động 2D & Motion</span>
         </h1>
 

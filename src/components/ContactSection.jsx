@@ -18,7 +18,7 @@ export default function ContactSection() {
         <div className="contact-box">
           <span className="section-tag">Liên Hệ Hợp Tác</span>
           <h2 className="contact-headline">
-            Bạn có dự án Animation mới? <br />
+            Bạn có dự án Animation mới? <br className="desktop-br" />
             <span className="gradient-text">Hãy cùng tạo nên điều kỳ diệu!</span>
           </h2>
 

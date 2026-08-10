@@ -142,30 +142,38 @@
   .nav-links {
     display: none;
   }
-}
-
-@media (max-width: 480px) {
   .site-header {
-    padding: 14px 0;
+    padding: 12px 0;
+  }
+  .brand-logo {
+    gap: 8px;
+    flex-shrink: 1;
+    min-width: 0;
   }
   .brand-symbol {
-    width: 34px;
-    height: 34px;
-    font-size: 0.95rem;
+    width: 32px;
+    height: 32px;
+    font-size: 0.85rem;
+    flex-shrink: 0;
   }
   .brand-name {
-    font-size: 0.92rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .brand-title {
     display: none;
   }
   .btn-showreel {
-    padding: 8px 14px;
-    font-size: 0.78rem;
+    padding: 7px 12px;
+    font-size: 0.75rem;
     gap: 6px;
+    flex-shrink: 0;
+    min-width: max-content;
   }
   .play-icon-pulse {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
 }
