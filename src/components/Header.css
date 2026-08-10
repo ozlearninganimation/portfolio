@@ -115,6 +115,8 @@
   cursor: pointer;
   transition: all var(--transition-fast);
   backdrop-filter: blur(10px);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .btn-showreel:hover {
@@ -133,10 +135,37 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 @media (max-width: 768px) {
   .nav-links {
     display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-header {
+    padding: 14px 0;
+  }
+  .brand-symbol {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+  .brand-name {
+    font-size: 0.92rem;
+  }
+  .brand-title {
+    display: none;
+  }
+  .btn-showreel {
+    padding: 8px 14px;
+    font-size: 0.78rem;
+    gap: 6px;
+  }
+  .play-icon-pulse {
+    width: 20px;
+    height: 20px;
   }
 }

@@ -39,7 +39,7 @@ export default function Hero({ onOpenShowreel }) {
             className="btn-secondary-hero"
             data-cursor="pointer"
           >
-            <span>Khám phá tác phẩm</span>
+            <span>Khám phá sản phẩm</span>
             <ArrowDownRight size={18} />
           </a>
         </div>

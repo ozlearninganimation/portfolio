@@ -155,7 +155,22 @@
 }
 
 @media (max-width: 768px) {
+  .portfolio-section {
+    padding: 50px 0;
+  }
+  .portfolio-header {
+    margin-bottom: 32px;
+  }
+  .filter-pills {
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .filter-btn {
+    padding: 7px 14px;
+    font-size: 0.8rem;
+  }
   .portfolio-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 }

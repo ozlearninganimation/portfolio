@@ -16,7 +16,7 @@ export default function PortfolioGrid({ onSelectProject }) {
     <section id="work" className="portfolio-section">
       <div className="container">
         <div className="portfolio-header">
-          <span className="section-tag">Bộ Sưu Tập Tác Phẩm</span>
+          <span className="section-tag">Bộ Sưu Tập Sản Phẩm</span>
           <h2 className="section-title">Motion & Animation Portfolio</h2>
 
           <div className="filter-pills">
