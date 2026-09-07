@@ -14,6 +14,7 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04);
 }
 
 .header-inner {
@@ -42,7 +43,7 @@
   font-weight: 800;
   font-size: 1.1rem;
   color: #fff;
-  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+  box-shadow: 0 4px 15px rgba(2, 132, 199, 0.25);
 }
 
 .brand-text {
@@ -106,24 +107,24 @@
   gap: 8px;
   padding: 10px 20px;
   border-radius: 30px;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(168, 85, 247, 0.15));
-  border: 1px solid rgba(56, 189, 248, 0.4);
+  background: #ffffff;
+  border: 1px solid rgba(2, 132, 199, 0.25);
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
   transition: all var(--transition-fast);
-  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .btn-showreel:hover {
   transform: translateY(-2px);
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(168, 85, 247, 0.3));
+  background: #f8fafc;
   border-color: var(--accent-cyan);
-  box-shadow: 0 8px 25px rgba(56, 189, 248, 0.25);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.15);
 }
 
 .play-icon-pulse {
@@ -131,7 +132,7 @@
   height: 24px;
   border-radius: 50%;
   background: var(--accent-cyan);
-  color: #000;
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
