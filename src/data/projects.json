@@ -78,20 +78,6 @@
     "year": "2025"
   },
   {
-    "id": "modo-saas-motion",
-    "title": "MODO – SaaS & Energy Motion Graphic",
-    "category": "Motion Graphics",
-    "hoverPreview": "/images/projects/01-modo-saas-motion.jpg",
-    "previewVideo": "/previews/01-modo-saas-motion.mp4",
-    "videoUrl": "https://www.youtube.com/embed/xp7EWQE5Ltg",
-    "description": "Video Motion Graphics giới thiệu nền tảng công nghệ năng lượng MODO, tập trung vào chuyển động UI Dashboard mượt mà, trực quan hóa dữ liệu biểu đồ và đồ họa vector tương phản cao.",
-    "client": "MODO",
-    "role": "Motion Graphic Designer",
-    "tools": ["After Effects", "Illustrator"],
-    "featured": true,
-    "year": "2024"
-  },
-  {
     "id": "artasy-halloween-promo",
     "title": "Artasy Halloween – Event Motion Promo",
     "category": "Motion Graphics",
@@ -103,7 +89,7 @@
     "role": "Motion Graphic Designer",
     "tools": ["After Effects", "Illustrator"],
     "featured": false,
-    "year": "2024"
+    "year": "2025"
   },
   {
     "id": "wallpaper-app-subscription",
@@ -116,6 +102,20 @@
     "client": "Mobile App Promo",
     "role": "Motion Graphic Designer",
     "tools": ["After Effects", "Illustrator", "Photoshop"],
+    "featured": false,
+    "year": "2024"
+  },
+  {
+    "id": "halixol-ballet-2d-tvc",
+    "title": "Thuốc Ho Halixol – 2D Character TVC",
+    "category": "2D Animation",
+    "hoverPreview": "/images/projects/08-halixol-ballet-2d-animation.jpg",
+    "previewVideo": "/previews/08-halixol-ballet-2d-animation.mp4",
+    "videoUrl": "https://www.youtube.com/embed/Oa6EDTI-hdg",
+    "description": "TVC hoạt hình 2D cho sản phẩm siro ho Halixol, kết hợp diễn hoạt nhân vật vector đáng yêu, chuyển động múa ballet mượt mà dưới ánh đèn sân khấu và minh họa cơ chế tác dụng trực quan.",
+    "client": "Halixol",
+    "role": "2D Animator & Motion Designer",
+    "tools": ["After Effects", "Illustrator"],
     "featured": false,
     "year": "2024"
   },
@@ -134,6 +134,20 @@
     "year": "2023"
   },
   {
+    "id": "modo-saas-motion",
+    "title": "MODO – SaaS & Energy Motion Graphic",
+    "category": "Motion Graphics",
+    "hoverPreview": "/images/projects/01-modo-saas-motion.jpg",
+    "previewVideo": "/previews/01-modo-saas-motion.mp4",
+    "videoUrl": "https://www.youtube.com/embed/xp7EWQE5Ltg",
+    "description": "Video Motion Graphics giới thiệu nền tảng công nghệ năng lượng MODO, tập trung vào chuyển động UI Dashboard mượt mà, trực quan hóa dữ liệu biểu đồ và đồ họa vector tương phản cao.",
+    "client": "MODO",
+    "role": "Motion Graphic Designer",
+    "tools": ["After Effects", "Illustrator"],
+    "featured": true,
+    "year": "2021"
+  },
+  {
     "id": "2vet-corporate-explainer",
     "title": "2Vet Animal Hospital – Corporate Explainer",
     "category": "Motion Graphics",
@@ -145,20 +159,6 @@
     "role": "Motion Graphic Designer",
     "tools": ["After Effects", "Illustrator"],
     "featured": false,
-    "year": "2023"
-  },
-  {
-    "id": "halixol-ballet-2d-tvc",
-    "title": "Thuốc Ho Halixol – 2D Character TVC",
-    "category": "2D Animation",
-    "hoverPreview": "/images/projects/08-halixol-ballet-2d-animation.jpg",
-    "previewVideo": "/previews/08-halixol-ballet-2d-animation.mp4",
-    "videoUrl": "https://www.youtube.com/embed/Oa6EDTI-hdg",
-    "description": "TVC hoạt hình 2D cho sản phẩm siro ho Halixol, kết hợp diễn hoạt nhân vật vector đáng yêu, chuyển động múa ballet mượt mà dưới ánh đèn sân khấu và minh họa cơ chế tác dụng trực quan.",
-    "client": "Halixol",
-    "role": "2D Animator & Motion Designer",
-    "tools": ["After Effects", "Illustrator"],
-    "featured": false,
-    "year": "2023"
+    "year": "2019"
   }
 ]

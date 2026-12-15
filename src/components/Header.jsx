@@ -27,7 +27,6 @@ export default function Header() {
         <ul className="nav-links">
           <li><a href="#work" className="nav-link" data-cursor="pointer">Sản phẩm</a></li>
           <li><a href="#about" className="nav-link" data-cursor="pointer">Về tôi</a></li>
-          <li><a href="#skills" className="nav-link" data-cursor="pointer">Kỹ năng</a></li>
           <li><a href="#contact" className="nav-link" data-cursor="pointer">Liên hệ</a></li>
         </ul>
       </div>
