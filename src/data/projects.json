@@ -112,6 +112,52 @@
     "year": "2025"
   },
   {
+    "id": "migii-hsk-jlpt-mocktest",
+    "title": "Migii HSK & JLPT – Mock Test Motion Series",
+    "titleEn": "Migii HSK & JLPT – Mock Test Motion Series",
+    "category": "Motion Graphics",
+    "hoverPreview": "/images/projects/12-migii-hsk-jlpt-mocktest.jpg",
+    "previewVideo": "/previews/12-migii-hsk-jlpt-mocktest.mp4",
+    "videoUrl": "https://www.youtube.com/embed/VHhNn_6txuw",
+    "videos": [
+      {
+        "title": "Migii JLPT – Tính năng thi thử",
+        "titleEn": "Migii JLPT – Mock Test Feature",
+        "videoUrl": "https://www.youtube.com/embed/VHhNn_6txuw"
+      },
+      {
+        "title": "Migii HSK – Tính năng thi thử",
+        "titleEn": "Migii HSK – Mock Test Feature",
+        "videoUrl": "https://www.youtube.com/embed/iWQSukBRjxs"
+      }
+    ],
+    "description": "Chuỗi 2 video Motion Graphics giới thiệu tính năng thi thử chuẩn đề cho hai ứng dụng luyện thi Migii HSK và Migii JLPT (EUP Group). Kết hợp phong cách minh họa xanh ngọc – cuộn giấy vàng đặc trưng, diễn hoạt mascot sinh động và chuyển động giao diện bài thi trực quan.",
+    "descriptionEn": "A 2-video Motion Graphics series highlighting the realistic mock-test feature for EUP Group's Migii HSK and Migii JLPT exam-prep apps, blending signature emerald-and-gold scroll illustration, playful mascot acting, and clear exam-UI motion.",
+    "client": "EUP Group (Migii HSK & JLPT)",
+    "clientEn": "EUP Group (Migii HSK & JLPT)",
+    "role": "Motion Graphic Designer",
+    "tools": ["After Effects", "Illustrator", "Photoshop"],
+    "featured": false,
+    "year": "2025"
+  },
+  {
+    "id": "todaii-japanese-mascot",
+    "title": "Todaii Japanese – Mascot Intro & AI Reveal",
+    "titleEn": "Todaii Japanese – Mascot Intro & AI Reveal",
+    "category": "Motion Graphics",
+    "hoverPreview": "/images/projects/11-todaii-japanese-mascot.jpg",
+    "previewVideo": "/previews/11-todaii-japanese-mascot.mp4",
+    "videoUrl": "https://www.youtube.com/embed/gkMrxoXAOgQ",
+    "description": "Video Motion Graphics giới thiệu nhân vật mascot và tính năng AI Partner cho ứng dụng đọc báo tiếng Nhật Todaii Japanese (EUP Group). Nổi bật với bối cảnh không gian tím neon, hiệu ứng cổng dịch chuyển điện thoại và màn biến hình công nghệ bắt mắt.",
+    "descriptionEn": "Mascot introduction and AI Partner reveal motion graphic for Todaii Japanese (EUP Group), featuring a neon-purple cosmic stage, glowing smartphone portal effects, and an energetic cyber-visor transformation sequence.",
+    "client": "EUP Group (Todaii Japanese)",
+    "clientEn": "EUP Group (Todaii Japanese)",
+    "role": "Motion Graphic Designer & 2D Animator",
+    "tools": ["After Effects", "Illustrator"],
+    "featured": false,
+    "year": "2025"
+  },
+  {
     "id": "wallpaper-app-subscription",
     "title": "4K Wallpaper App – Subscription Promo",
     "titleEn": "4K Wallpaper App – Subscription Promo",
