@@ -38,6 +38,9 @@ export default function HorizontalCarousel({ onSelectProject }) {
   const draggedDistanceRef = useRef(0);
   const targetScrollRef = useRef(0);
   const currentScrollRef = useRef(0);
+  const smoothedVelRef = useRef(0);
+  const nativeVelRef = useRef(0);
+  const prevNativeScrollRef = useRef(0);
   const isAnimatingRef = useRef(false);
   const rafIdRef = useRef(null);
   const wheelSnapTimerRef = useRef(null);
@@ -93,11 +96,13 @@ export default function HorizontalCarousel({ onSelectProject }) {
       return mid - trackWidthRef.current / 2;
     };
 
-    // Pure math card transforms — ZERO DOM reads inside RAF!
-    const updateCardsAndActive = (velocity) => {
+    // Pure math 3D kinetic card transforms — ZERO DOM reads inside RAF!
+    const updateCardsAndActive = (vel) => {
       const halfW = trackWidthRef.current / 2;
       const centerX = currentScrollRef.current + halfW;
-      const tilt = Math.max(-7.5, Math.min(7.5, -velocity * 0.05));
+      const rotY = Math.max(-15.5, Math.min(15.5, -vel * 0.12));
+      const skewX = Math.max(-3.2, Math.min(3.2, -vel * 0.025));
+      const rotZ = Math.max(-1.6, Math.min(1.6, -vel * 0.012));
       const falloff = Math.max(320, trackWidthRef.current * 0.52);
       const visibleCutoff = trackWidthRef.current * 1.15;
 
@@ -116,7 +121,8 @@ export default function HorizontalCarousel({ onSelectProject }) {
 
         const norm = Math.min(1, dist / falloff);
         const scale = 1.03 - norm * 0.11;
-        card.style.transform = `perspective(1200px) rotateY(${tilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        card.style.transform =
+          `perspective(900px) rotateY(${rotY.toFixed(2)}deg) skewX(${skewX.toFixed(2)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       }
 
       activeLogicalIdxRef.current = ((closestIdx % COUNT) + COUNT) % COUNT;
@@ -134,38 +140,53 @@ export default function HorizontalCarousel({ onSelectProject }) {
         currentScrollRef.current += cycle;
         targetScrollRef.current += cycle;
         dragStartTargetRef.current += cycle;
+        prevNativeScrollRef.current += cycle;
         track.scrollLeft = currentScrollRef.current;
       } else if (currentScrollRef.current > maxEdge) {
         currentScrollRef.current -= cycle;
         targetScrollRef.current -= cycle;
         dragStartTargetRef.current -= cycle;
+        prevNativeScrollRef.current -= cycle;
         track.scrollLeft = currentScrollRef.current;
       }
     };
 
     const tick = () => {
-      if (!isAnimatingRef.current && !isDraggingRef.current) {
-        rafIdRef.current = null;
-        return;
+      let rawVel = 0;
+
+      if (isAnimatingRef.current || isDraggingRef.current) {
+        const diff = targetScrollRef.current - currentScrollRef.current;
+        currentScrollRef.current += diff * 0.13;
+        track.scrollLeft = currentScrollRef.current;
+        prevNativeScrollRef.current = currentScrollRef.current;
+        wrapIfNeeded();
+        rawVel = diff;
+
+        if (!isDraggingRef.current && Math.abs(diff) < 0.4) {
+          currentScrollRef.current = targetScrollRef.current;
+          track.scrollLeft = currentScrollRef.current;
+          prevNativeScrollRef.current = currentScrollRef.current;
+          wrapIfNeeded();
+          isAnimatingRef.current = false;
+          rawVel = 0;
+        }
+      } else {
+        // Elastic decay for touch/trackpad native swipe velocity
+        rawVel = nativeVelRef.current;
+        nativeVelRef.current *= 0.82;
+        if (Math.abs(nativeVelRef.current) < 0.25) nativeVelRef.current = 0;
       }
 
-      const diff = targetScrollRef.current - currentScrollRef.current;
-      currentScrollRef.current += diff * 0.13;
-      track.scrollLeft = currentScrollRef.current;
-
-      wrapIfNeeded();
-      updateCardsAndActive(diff);
-
-      if (!isDraggingRef.current && Math.abs(diff) < 0.4) {
-        currentScrollRef.current = targetScrollRef.current;
-        track.scrollLeft = currentScrollRef.current;
-        wrapIfNeeded();
-        isAnimatingRef.current = false;
+      // Smooth spring-like damping on tilt velocity so cards lean & rebound organically
+      smoothedVelRef.current += (rawVel - smoothedVelRef.current) * 0.22;
+      if (!isAnimatingRef.current && !isDraggingRef.current && Math.abs(smoothedVelRef.current) < 0.35 && nativeVelRef.current === 0) {
+        smoothedVelRef.current = 0;
         updateCardsAndActive(0);
         rafIdRef.current = null;
         return;
       }
 
+      updateCardsAndActive(smoothedVelRef.current);
       rafIdRef.current = requestAnimationFrame(tick);
     };
 
@@ -201,14 +222,19 @@ export default function HorizontalCarousel({ onSelectProject }) {
     track.scrollLeft = initialScroll;
     currentScrollRef.current = initialScroll;
     targetScrollRef.current = initialScroll;
+    prevNativeScrollRef.current = initialScroll;
     updateCardsAndActive(0);
 
     const onNativeScroll = () => {
       if (!isAnimatingRef.current && !isDraggingRef.current) {
-        currentScrollRef.current = track.scrollLeft;
-        targetScrollRef.current = track.scrollLeft;
+        const nextLeft = track.scrollLeft;
+        const delta = nextLeft - prevNativeScrollRef.current;
+        prevNativeScrollRef.current = nextLeft;
+        currentScrollRef.current = nextLeft;
+        targetScrollRef.current = nextLeft;
         wrapIfNeeded();
-        updateCardsAndActive(0);
+        nativeVelRef.current = Math.max(-180, Math.min(180, delta * 3.8));
+        ensureLoop();
       }
     };
 
