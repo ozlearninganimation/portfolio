@@ -98,6 +98,8 @@
   cursor: grab;
   user-select: none;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
   scrollbar-width: none;
   -ms-overflow-style: none;
   padding: 24px 0 38px 0;
@@ -158,6 +160,9 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   background: #141210;
+  isolation: isolate;
+  transform: translateZ(0);
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
 }
 
 .carousel-card-img,
@@ -312,6 +317,18 @@
   padding: 6px 2px;
   border-bottom: 1.5px solid var(--glass-border-hover);
   transition: color var(--transition-fast), border-color var(--transition-fast);
+  max-width: 100%;
+  text-align: left;
+}
+
+.showcase-open-active span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.showcase-open-active svg {
+  flex-shrink: 0;
 }
 
 .showcase-open-active:hover {
@@ -327,21 +344,28 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
   .showcase-controls {
     width: 100%;
     justify-content: space-between;
   }
+  .carousel-track-wrapper {
+    padding: 14px 0 28px 0;
+  }
+  .carousel-track {
+    gap: 16px;
+    padding: 0 18px;
+  }
   .carousel-card {
-    width: 300px;
+    width: min(82vw, 340px);
     border-radius: 18px;
   }
   .carousel-caption {
-    padding: 16px;
+    padding: 15px 16px 16px 16px;
   }
   .carousel-card-title {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
   }
   .showcase-footer-bar {
     flex-direction: column;

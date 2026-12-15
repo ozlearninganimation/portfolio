@@ -145,7 +145,7 @@
 .hero-line {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.1em;
+  padding: 0.06em 0 0.14em 0;
 }
 
 .hero-line-inner {
@@ -295,40 +295,43 @@
 @media (max-width: 768px) {
   .hero-section {
     padding-top: 0;
-    padding-bottom: 36px;
+    padding-bottom: 32px;
   }
   .hero-ink-zone {
     min-height: auto;
-    padding: 100px 0 40px 0;
+    padding: 96px 0 40px 0;
   }
   .hero-ink-canvas,
   .hero-headline-inverted {
     display: none;
   }
   .hero-pill {
-    font-size: 0.75rem;
-    padding: 6px 12px;
+    font-size: 0.76rem;
+    padding: 6px 13px;
     margin-bottom: 20px;
+    max-width: 100%;
   }
   .hero-headline {
-    font-size: clamp(1.8rem, 7.5vw, 2.5rem);
-    line-height: 1.18;
+    font-size: clamp(1.7rem, 7.6vw, 2.5rem);
+    line-height: 1.2;
+    overflow-wrap: break-word;
   }
   .hero-tagline {
     font-size: 0.94rem;
-    margin: 18px auto 26px auto;
+    margin: 16px auto 26px auto;
   }
   .hero-actions {
     flex-direction: column;
-    max-width: 300px;
+    max-width: 320px;
     margin: 0 auto;
     gap: 10px;
   }
   .btn-primary-hero,
   .btn-secondary-hero {
     width: 100%;
+    min-height: 46px;
     padding: 13px 18px;
-    font-size: 0.88rem;
+    font-size: 0.9rem;
   }
   .hero-editorial-footer {
     padding-top: 20px;

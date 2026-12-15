@@ -52,7 +52,9 @@ html {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-body);
-  overflow-x: hidden;
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 20, 32, 0.24) var(--bg-primary);
 }
 
 body {

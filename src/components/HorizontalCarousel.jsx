@@ -23,6 +23,7 @@ export default function HorizontalCarousel({ onSelectProject }) {
   const videoRefs = useRef({});
 
   const [activeRenderIdx, setActiveRenderIdx] = useState(COUNT);
+  const [playingRenderIdx, setPlayingRenderIdx] = useState(-1);
   const [inView, setInView] = useState(true);
   const activeLogicalIdxRef = useRef(0);
 
@@ -214,7 +215,11 @@ export default function HorizontalCarousel({ onSelectProject }) {
     const onWheel = (e) => {
       if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
         e.preventDefault();
-        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        let delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        // Normalize Firefox DOM_DELTA_LINE (1) and DOM_DELTA_PAGE (2) to pixels
+        if (e.deltaMode === 1) delta *= 32;
+        else if (e.deltaMode === 2) delta *= trackWidthRef.current;
+
         targetScrollRef.current += delta * 1.15;
         isAnimatingRef.current = true;
         ensureLoop();
@@ -414,7 +419,10 @@ export default function HorizontalCarousel({ onSelectProject }) {
                         else delete videoRefs.current[renderIdx];
                       }}
                       src={item.previewVideo}
-                      className={`carousel-card-video ${inView && isCenter ? 'is-playing' : ''}`}
+                      poster={item.hoverPreview}
+                      className={`carousel-card-video ${inView && isCenter && playingRenderIdx === renderIdx ? 'is-playing' : ''}`}
+                      onPlaying={() => setPlayingRenderIdx(renderIdx)}
+                      onPause={() => setPlayingRenderIdx((prev) => (prev === renderIdx ? -1 : prev))}
                       muted
                       loop
                       playsInline

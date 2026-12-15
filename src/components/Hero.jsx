@@ -64,12 +64,12 @@ export default function Hero() {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
-      tl.from('.hero-reveal-pill', { y: 18, opacity: 0, duration: 0.65 })
-        .from('.hero-line-1', { yPercent: 115, duration: 0.9 }, '-=0.4')
-        .from('.hero-line-2', { yPercent: 115, duration: 0.9 }, '-=0.76')
-        .from('.hero-tagline', { y: 22, opacity: 0, duration: 0.75 }, '-=0.55')
-        .from('.hero-actions > *', { y: 18, opacity: 0, duration: 0.65, stagger: 0.1 }, '-=0.5')
-        .from('.hero-editorial-footer', { opacity: 0, y: 14, duration: 0.7 }, '-=0.35');
+      tl.from('.hero-reveal-pill', { y: 16, opacity: 0, duration: 0.5 })
+        .from('.hero-line-1', { yPercent: 115, duration: 0.72 }, '-=0.32')
+        .from('.hero-line-2', { yPercent: 115, duration: 0.72 }, '-=0.58')
+        .from('.hero-tagline', { y: 18, opacity: 0, duration: 0.58 }, '-=0.45')
+        .from('.hero-actions > *', { y: 14, opacity: 0, duration: 0.5, stagger: 0.08 }, '-=0.42')
+        .from('.hero-editorial-footer', { opacity: 0, y: 12, duration: 0.52 }, '-=0.4');
     }, sectionRef);
 
     return () => ctx.revert();

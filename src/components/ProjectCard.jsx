@@ -8,6 +8,7 @@ export default function ProjectCard({ project, index, onSelect }) {
   const tiltRafRef = useRef(null);
   const pendingCoordsRef = useRef({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
 
   useEffect(() => {
     return () => {
@@ -30,6 +31,7 @@ export default function ProjectCard({ project, index, onSelect }) {
 
   const handleMouseLeave = () => {
     setIsHovered(false);
+    setIsPlaying(false);
     rectRef.current = null;
     if (tiltRafRef.current) {
       cancelAnimationFrame(tiltRafRef.current);
@@ -98,7 +100,10 @@ export default function ProjectCard({ project, index, onSelect }) {
           <video
             ref={videoRef}
             src={project.previewVideo}
-            className={`project-card-video ${isHovered ? 'is-visible' : ''}`}
+            poster={project.hoverPreview}
+            className={`project-card-video ${isHovered && isPlaying ? 'is-visible' : ''}`}
+            onPlaying={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
             muted
             loop
             playsInline
