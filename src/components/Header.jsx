@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Play } from 'lucide-react';
 import profileData from '../data/profile.json';
 import './Header.css';
 
-export default function Header({ onOpenShowreel }) {
+export default function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -31,17 +30,6 @@ export default function Header({ onOpenShowreel }) {
           <li><a href="#skills" className="nav-link" data-cursor="pointer">Kỹ năng</a></li>
           <li><a href="#contact" className="nav-link" data-cursor="pointer">Liên hệ</a></li>
         </ul>
-
-        <button 
-          className="btn-showreel" 
-          onClick={onOpenShowreel}
-          data-cursor="play"
-        >
-          <div className="play-icon-pulse">
-            <Play size={12} fill="currentColor" />
-          </div>
-          <span>Watch Showreel</span>
-        </button>
       </div>
     </header>
   );

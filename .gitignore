@@ -33,3 +33,6 @@ dist-ssr
 
 # Vercel
 .vercel
+
+# Local raw source videos (hosted on YouTube, thumbnails & light previews are in public/)
+videos/

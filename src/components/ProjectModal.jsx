@@ -1,11 +1,28 @@
-import React, { useEffect } from 'react';
-import { X, Calendar, User, Wrench } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { X, Play, ArrowLeft, ArrowRight } from 'lucide-react';
 import './ProjectModal.css';
 
-export default function ProjectModal({ project, onClose }) {
+export default function ProjectModal({ project, projects = [], onSelectProject, onClose }) {
+  const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+
+  const currentIdx = projects.findIndex((p) => p.id === project?.id);
+  const canNavigate = currentIdx !== -1 && projects.length > 1 && typeof onSelectProject === 'function';
+  const prevProject = canNavigate
+    ? projects[(currentIdx - 1 + projects.length) % projects.length]
+    : null;
+  const nextProject = canNavigate
+    ? projects[(currentIdx + 1) % projects.length]
+    : null;
+
+  useEffect(() => {
+    setActiveVideoIndex(0);
+  }, [project?.id]);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowRight' && nextProject) onSelectProject(nextProject);
+      else if (e.key === 'ArrowLeft' && prevProject) onSelectProject(prevProject);
     };
     window.addEventListener('keydown', handleKeyDown);
     document.body.style.overflow = 'hidden';
@@ -13,37 +30,85 @@ export default function ProjectModal({ project, onClose }) {
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = 'auto';
     };
-  }, [onClose]);
+  }, [onClose, onSelectProject, nextProject, prevProject]);
 
   if (!project) return null;
 
+  const videoList = Array.isArray(project.videos) && project.videos.length > 0
+    ? project.videos
+    : null;
+  const currentVideoUrl = videoList
+    ? videoList[activeVideoIndex]?.videoUrl
+    : project.videoUrl;
+  const currentVideoTitle = videoList
+    ? `${project.title} - ${videoList[activeVideoIndex]?.title}`
+    : project.title;
+
   return (
-    <div className="modal-backdrop" onClick={onClose}>
+    <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label={project.title}>
       <div className="modal-container" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close-btn" onClick={onClose} data-cursor="pointer">
-          <X size={20} />
-        </button>
+        <div className="modal-top-bar">
+          <div className="modal-top-left">
+            {canNavigate && (
+              <span className="modal-case-counter">
+                {String(currentIdx + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+              </span>
+            )}
+            <span className="badge badge-primary">{project.category}</span>
+            <span className="badge">{project.year}</span>
+          </div>
+
+          <button
+            type="button"
+            className="modal-close-btn"
+            onClick={onClose}
+            aria-label="Đóng cửa sổ dự án"
+            data-cursor="pointer"
+          >
+            <X size={18} />
+          </button>
+        </div>
 
         <div className="modal-video-wrapper">
-          {project.videoUrl ? (
+          {currentVideoUrl ? (
             <iframe
-              src={`${project.videoUrl}?autoplay=1`}
-              title={project.title}
+              key={currentVideoUrl}
+              src={`${currentVideoUrl}?autoplay=1&rel=0`}
+              title={currentVideoTitle}
               className="modal-iframe"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
             />
           ) : (
-            <img src={project.hoverPreview} alt={project.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <img
+              src={project.hoverPreview}
+              alt={project.title}
+              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+            />
           )}
         </div>
 
-        <div className="modal-body">
-          <div className="modal-meta-row">
-            <span className="badge badge-primary">{project.category}</span>
-            <span className="badge">{project.year}</span>
+        {videoList && videoList.length > 1 && (
+          <div className="modal-video-switcher">
+            <span className="switcher-label">Danh sách video ({videoList.length}):</span>
+            <div className="switcher-pills">
+              {videoList.map((vid, idx) => (
+                <button
+                  key={vid.videoUrl}
+                  type="button"
+                  className={`switcher-btn ${idx === activeVideoIndex ? 'active' : ''}`}
+                  onClick={() => setActiveVideoIndex(idx)}
+                  data-cursor="pointer"
+                >
+                  <Play size={13} fill={idx === activeVideoIndex ? 'currentColor' : 'none'} aria-hidden="true" />
+                  <span>{vid.title}</span>
+                </button>
+              ))}
+            </div>
           </div>
+        )}
 
+        <div className="modal-body" key={project.id}>
           <h2 className="modal-title">{project.title}</h2>
 
           <div className="modal-details-grid">
@@ -77,6 +142,36 @@ export default function ProjectModal({ project, onClose }) {
             </div>
           </div>
         </div>
+
+        {canNavigate && (
+          <div className="modal-case-nav">
+            <button
+              type="button"
+              className="case-nav-btn"
+              onClick={() => onSelectProject(prevProject)}
+              data-cursor="pointer"
+            >
+              <ArrowLeft size={16} aria-hidden="true" />
+              <div className="case-nav-text">
+                <span className="case-nav-dir">Dự án trước</span>
+                <span className="case-nav-title">{prevProject.title}</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              className="case-nav-btn case-nav-next"
+              onClick={() => onSelectProject(nextProject)}
+              data-cursor="pointer"
+            >
+              <div className="case-nav-text">
+                <span className="case-nav-dir">Dự án kế tiếp</span>
+                <span className="case-nav-title">{nextProject.title}</span>
+              </div>
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

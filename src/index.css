@@ -1,30 +1,44 @@
 :root {
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8fafc;
-  --bg-tertiary: #f1f5f9;
-  --glass-bg: rgba(255, 255, 255, 0.88);
-  --glass-border: rgba(15, 23, 42, 0.08);
-  --glass-border-hover: rgba(15, 23, 42, 0.18);
+  /* Modern Light Editorial Palette — Kim & Thủy (Cool Alabaster + Deep Ink + Electric Cobalt) */
+  --bg-primary: #F5F6F8;
+  --bg-secondary: #ECEFF4;
+  --bg-tertiary: #E2E7F0;
+  --bg-card: #FFFFFF;
 
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --glass-bg: rgba(245, 246, 248, 0.86);
+  --glass-border: rgba(15, 20, 32, 0.10);
+  --glass-border-hover: rgba(15, 20, 32, 0.24);
 
-  --accent-cyan: #0284c7;
-  --accent-purple: #6366f1;
-  --accent-emerald: #10b981;
-  --accent-pink: #ec4899;
-  --accent-amber: #f59e0b;
+  --text-primary: #0F1420;
+  --text-secondary: #475063;
+  --text-muted: #6E778B;
 
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+  /* Studio Accents — Electric Cobalt / Klein Blue */
+  --accent-primary: #1447E6;
+  --accent-primary-hover: #0F36B8;
+  --accent-primary-soft: rgba(20, 71, 230, 0.10);
+  --accent-secondary: #0284C7;
+  --accent-secondary-soft: rgba(2, 132, 199, 0.10);
+  --accent-emerald: #15803D;
 
-  --cursor-size: 16px;
-  --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-medium: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Legacy alias support */
+  --accent-cyan: var(--accent-primary);
+  --accent-purple: var(--accent-secondary);
 
-  --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
-  --card-shadow-hover: 0 20px 40px -12px rgba(15, 23, 42, 0.1), 0 0 20px -5px rgba(2, 132, 199, 0.12);
+  /* Vietnamese-native Editorial Typography */
+  --font-display: 'Bricolage Grotesque', 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+
+  /* Motion Tokens (pivenilya-inspired easing) */
+  --ease-editorial: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.22s var(--ease-editorial);
+  --transition-medium: 0.45s var(--ease-editorial);
+  --transition-slow: 0.72s var(--ease-editorial);
+
+  --card-shadow: 0 2px 12px -2px rgba(15, 20, 32, 0.05), 0 1px 3px rgba(15, 20, 32, 0.03);
+  --card-shadow-hover: 0 24px 48px -16px rgba(15, 20, 32, 0.14), 0 4px 16px -4px rgba(20, 71, 230, 0.12);
 }
 
 * {
@@ -44,8 +58,26 @@ html {
 body {
   min-height: 100vh;
   position: relative;
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  background-image: radial-gradient(rgba(20, 18, 16, 0.045) 1px, transparent 0);
+  background-size: 28px 28px;
+  color: var(--text-primary);
+  text-rendering: optimizeLegibility;
+}
+
+.app-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Accessible Focus Rings */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* Custom Scrollbar */
@@ -56,37 +88,46 @@ body {
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+  background: rgba(20, 18, 16, 0.22);
+  border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: rgba(20, 18, 16, 0.42);
 }
 
 /* Typography Helpers */
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.editorial-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--accent-primary);
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #0f172a 25%, var(--accent-cyan) 75%, var(--accent-purple) 100%);
+  background: linear-gradient(125deg, var(--text-primary) 12%, var(--accent-primary) 68%, var(--accent-secondary) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-accent-text {
-  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  background: linear-gradient(125deg, var(--accent-primary), var(--accent-secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Glassmorphism Card Utility */
+/* Editorial Card Surface */
 .glass-card {
-  background: #ffffff;
+  background: var(--bg-card);
   border: 1px solid var(--glass-border);
-  border-radius: 16px;
+  border-radius: 20px;
   box-shadow: var(--card-shadow);
   transition: border-color var(--transition-fast), transform var(--transition-medium), box-shadow var(--transition-medium);
 }
@@ -101,35 +142,76 @@ h1, h2, h3, h4, .font-display {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
-  border-radius: 20px;
+  padding: 5px 11px;
+  border-radius: 999px;
   font-size: 0.75rem;
-  font-weight: 600;
-  background: #f1f5f9;
-  border: 1px solid #e2e8f0;
+  font-weight: 500;
+  background: var(--bg-primary);
+  border: 1px solid var(--glass-border);
   color: var(--text-secondary);
+  white-space: nowrap;
 }
 
 .badge-primary {
-  background: rgba(2, 132, 199, 0.08);
-  border-color: rgba(2, 132, 199, 0.25);
-  color: var(--accent-cyan);
+  background: var(--accent-primary-soft);
+  border-color: rgba(20, 71, 230, 0.25);
+  color: var(--accent-primary);
+  font-weight: 600;
 }
 
-/* Container */
+/* Shared Section Tags & Titles */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-tag::before {
+  content: '';
+  width: 22px;
+  height: 1.5px;
+  background: var(--accent-primary);
+  display: inline-block;
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 3.8vw, 2.75rem);
+  color: var(--text-primary);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+/* Container - Balanced centered frame inside full-bleed sections */
 .container {
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 28px;
 }
 
 .desktop-br {
   display: inline;
 }
 
+/* Reduced Motion: only quiet decorative ambient loops, keep interactive feedback working */
+@media (prefers-reduced-motion: reduce) {
+  .hero-glow-1,
+  .hero-glow-2,
+  .hero-dot,
+  .scroll-arrow-circle {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 768px) {
   .container {
-    padding: 0 16px;
+    padding: 0 18px;
   }
   .desktop-br {
     display: none;

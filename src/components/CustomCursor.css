@@ -2,79 +2,120 @@
   position: fixed;
   top: 0;
   left: 0;
-  width: 8px;
-  height: 8px;
-  background-color: var(--accent-cyan);
+  width: 7px;
+  height: 7px;
+  background-color: var(--accent-primary);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition: opacity 0.3s ease;
-  box-shadow: 0 0 10px rgba(2, 132, 199, 0.4);
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 0.25s ease;
 }
 
 .custom-cursor-circle {
   position: fixed;
   top: 0;
   left: 0;
-  width: 36px;
-  height: 36px;
-  border: 1.5px solid rgba(15, 23, 42, 0.3);
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid rgba(20, 18, 16, 0.28);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9998;
-  transform: translate(-50%, -50%);
+  opacity: 0;
+  will-change: transform, width, height;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              background-color 0.3s ease,
-              border-color 0.3s ease,
-              backdrop-filter 0.3s ease;
+  transition: width 0.3s var(--ease-editorial),
+              height 0.3s var(--ease-editorial),
+              background-color 0.25s ease,
+              border-color 0.25s ease,
+              opacity 0.25s ease;
 }
 
 .custom-cursor-circle.hovered {
-  width: 64px;
-  height: 64px;
-  background-color: rgba(2, 132, 199, 0.08);
-  border-color: var(--accent-cyan);
-  backdrop-filter: blur(4px);
+  width: 52px;
+  height: 52px;
+  background-color: rgba(20, 71, 230, 0.08);
+  border-color: var(--accent-primary);
 }
 
-.custom-cursor-circle.hovered-play {
-  width: 76px;
-  height: 76px;
-  background-color: rgba(99, 102, 241, 0.12);
-  border-color: var(--accent-purple);
-  backdrop-filter: blur(6px);
+.custom-cursor-circle.hovered-project {
+  width: 28px;
+  height: 28px;
+  background-color: rgba(20, 71, 230, 0.10);
+  border-color: var(--accent-primary);
 }
 
 .custom-cursor-circle.hovered-drag {
-  width: 70px;
-  height: 70px;
-  background-color: rgba(16, 185, 129, 0.12);
-  border-color: var(--accent-emerald);
+  width: 68px;
+  height: 68px;
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
 }
 
 .cursor-text {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #ffffff;
   text-transform: uppercase;
   pointer-events: none;
-  animation: fadeIn 0.2s ease forwards;
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.8); }
-  to { opacity: 1; transform: scale(1); }
+/* Trailing Project Hover Badge ("Xem dự án") */
+.custom-cursor-tail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
 }
 
-@media (max-width: 768px) {
-  .custom-cursor-dot, .custom-cursor-circle {
+.cursor-tail-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 22px;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: 0 12px 28px -8px rgba(20, 18, 16, 0.22);
+  opacity: 0;
+  transform: scale(0.86) translateY(4px);
+  transition: opacity 0.22s var(--ease-editorial),
+              transform 0.26s var(--ease-editorial);
+}
+
+/* 5px dashed stroke aligned to center: 2.5px inside white box, 2.5px outside */
+.cursor-tail-pill::after {
+  content: '';
+  position: absolute;
+  inset: -2.5px;
+  border: 5px dashed var(--accent-primary);
+  border-radius: 8.5px;
+  pointer-events: none;
+}
+
+.custom-cursor-tail.is-visible .cursor-tail-pill {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .custom-cursor-dot,
+  .custom-cursor-circle,
+  .custom-cursor-tail {
     display: none !important;
   }
 }
