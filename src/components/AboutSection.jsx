@@ -1,12 +1,14 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLanguage } from '../i18n/LanguageContext';
 import profileData from '../data/profile.json';
 import './Sections.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function AboutSection() {
+  const { lang, t } = useLanguage();
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -44,34 +46,36 @@ export default function AboutSection() {
     return () => ctx.revert();
   }, []);
 
+  const bio = lang === 'en' ? (profileData.bioEn || profileData.bio) : profileData.bio;
+
   return (
     <section id="about" className="about-section" ref={sectionRef}>
       <div className="container">
         <div className="about-grid">
           <div className="about-text-content">
-            <span className="section-tag about-reveal">Về Tôi</span>
+            <span className="section-tag about-reveal">{t.about.tag}</span>
             <h2 className="section-title about-reveal">
-              Motion Graphic &amp; <span className="editorial-italic">2D Animation</span> Specialist
+              {t.about.titleStart} <span className="editorial-italic">{t.about.titleItalic}</span> {t.about.titleEnd}
             </h2>
 
             <p className="about-bio about-reveal">
-              {profileData.bio}
+              {bio}
             </p>
 
             <div className="experience-badge-row about-reveal">
               <div className="stat-box">
                 <span className="stat-number">5+</span>
-                <span className="stat-label">Năm kinh nghiệm</span>
+                <span className="stat-label">{t.about.statYears}</span>
               </div>
               <div className="stat-box">
                 <span className="stat-number">40+</span>
-                <span className="stat-label">Dự án hoàn thành</span>
+                <span className="stat-label">{t.about.statProjects}</span>
               </div>
             </div>
           </div>
 
           <div id="skills" className="skills-grid">
-            <span className="section-tag about-reveal">Kỹ Năng &amp; Phần Mềm</span>
+            <span className="section-tag about-reveal">{t.about.skillsTag}</span>
 
             {profileData.skills.map((skill, idx) => (
               <div key={idx} className="skill-card about-reveal">

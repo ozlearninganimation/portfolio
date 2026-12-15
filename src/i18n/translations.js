@@ -1,0 +1,168 @@
+export const translations = {
+  vi: {
+    pageTitle: 'Motion & 2D Animation Portfolio',
+    nav: {
+      featured: 'Nổi bật',
+      work: 'Sản phẩm',
+      about: 'Về tôi',
+      contact: 'Liên hệ',
+      openMenu: 'Mở menu',
+      closeMenu: 'Đóng menu',
+      switchLangAria: 'Chuyển sang tiếng Anh',
+    },
+    hero: {
+      pill: 'Sẵn sàng hợp tác Freelance & Dự án mới',
+      line1: 'Kể câu chuyện qua từng',
+      line2Italic: 'Chuyển động 2D',
+      line2Rest: '& Motion',
+      ctaPrimary: 'Khám phá sản phẩm',
+      ctaSecondary: 'Liên hệ hợp tác',
+      metaLabel: 'Chuyên môn',
+      metaVal: 'Motion Graphics · 2D Animation · Video Editing',
+      scrollCue: (count) => `Cuộn để xem ${count} sản phẩm`,
+    },
+    showcase: {
+      tag: 'Dự Án Nổi Bật',
+      titleStart: 'Selected',
+      titleItalic: 'Showcase',
+      prevAria: 'Dự án trước',
+      nextAria: 'Dự án kế tiếp',
+      counterAria: (cur, total) => `Dự án ${cur} trên ${total}`,
+      openPrefix: 'Xem:',
+    },
+    grid: {
+      tag: 'Bộ Sưu Tập Sản Phẩm',
+      titleStart: 'Kho lưu trữ',
+      titleItalic: 'tác phẩm',
+      filterAll: 'Tất cả',
+      filterAria: 'Lọc theo danh mục sản phẩm',
+      multiVideos: (count) => `${count} video`,
+      viewProjectAria: (title) => `Xem dự án ${title}`,
+    },
+    modal: {
+      closeAria: 'Đóng cửa sổ dự án',
+      playlistLabel: (count) => `Danh sách video (${count}):`,
+      clientLabel: 'Khách hàng / Dự án',
+      roleLabel: 'Vai trò chính',
+      toolsLabel: 'Công cụ thực hiện',
+      prevProject: 'Dự án trước',
+      nextProject: 'Dự án kế tiếp',
+    },
+    about: {
+      tag: 'Về Tôi',
+      titleStart: 'Motion Graphic &',
+      titleItalic: '2D Animation',
+      titleEnd: 'Specialist',
+      statYears: 'Năm kinh nghiệm',
+      statProjects: 'Dự án hoàn thành',
+      skillsTag: 'Kỹ Năng & Phần Mềm',
+    },
+    contact: {
+      tag: 'Liên Hệ Hợp Tác',
+      headline1: 'Bạn có dự án Animation mới?',
+      headline2: 'Hãy cùng tạo nên chuyển động ấn tượng!',
+      desc: 'Tôi luôn sẵn sàng cho các dự án Freelance, hợp tác Studio hoặc vị trí Motion Graphic Designer.',
+      copyEmail: 'Sao chép Email',
+      copied: 'Đã sao chép!',
+    },
+    footer: {
+      rights: 'Bảo lưu mọi quyền. Thiết kế dành cho Motion Graphic & 2D Animation.',
+    },
+    cursor: {
+      drag: 'KÉO',
+      viewProject: 'Xem dự án',
+    },
+  },
+  en: {
+    pageTitle: 'Motion & 2D Animation Portfolio',
+    nav: {
+      featured: 'Featured',
+      work: 'Work',
+      about: 'About',
+      contact: 'Contact',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
+      switchLangAria: 'Switch to Vietnamese',
+    },
+    hero: {
+      pill: 'Available for Freelance & New Projects',
+      line1: 'Crafting stories through',
+      line2Italic: '2D Animation',
+      line2Rest: '& Motion',
+      ctaPrimary: 'Explore Work',
+      ctaSecondary: 'Get in Touch',
+      metaLabel: 'Disciplines',
+      metaVal: 'Motion Graphics · 2D Animation · Video Editing',
+      scrollCue: (count) => `Scroll to explore ${count} projects`,
+    },
+    showcase: {
+      tag: 'Featured Work',
+      titleStart: 'Selected',
+      titleItalic: 'Showcase',
+      prevAria: 'Previous project',
+      nextAria: 'Next project',
+      counterAria: (cur, total) => `Project ${cur} of ${total}`,
+      openPrefix: 'View:',
+    },
+    grid: {
+      tag: 'Project Archive',
+      titleStart: 'Selected',
+      titleItalic: 'Works',
+      filterAll: 'All',
+      filterAria: 'Filter projects by category',
+      multiVideos: (count) => `${count} videos`,
+      viewProjectAria: (title) => `View project ${title}`,
+    },
+    modal: {
+      closeAria: 'Close project modal',
+      playlistLabel: (count) => `Video playlist (${count}):`,
+      clientLabel: 'Client / Project',
+      roleLabel: 'Primary Role',
+      toolsLabel: 'Tools Used',
+      prevProject: 'Previous Project',
+      nextProject: 'Next Project',
+    },
+    about: {
+      tag: 'About Me',
+      titleStart: 'Motion Graphic &',
+      titleItalic: '2D Animation',
+      titleEnd: 'Specialist',
+      statYears: 'Years Experience',
+      statProjects: 'Projects Completed',
+      skillsTag: 'Skills & Software',
+    },
+    contact: {
+      tag: "Let's Collaborate",
+      headline1: 'Have a new animation project?',
+      headline2: "Let's bring your ideas into motion!",
+      desc: 'Always open to freelance commissions, studio collaborations, or Motion Graphic Designer roles.',
+      copyEmail: 'Copy Email',
+      copied: 'Copied!',
+    },
+    footer: {
+      rights: 'All rights reserved. Designed for Motion Graphic & 2D Animation.',
+    },
+    cursor: {
+      drag: 'DRAG',
+      viewProject: 'View Project',
+    },
+  },
+};
+
+export function localizeProject(project, lang) {
+  if (!project) return null;
+  if (lang !== 'en') return project;
+  return {
+    ...project,
+    title: project.titleEn || project.title,
+    description: project.descriptionEn || project.description,
+    client: project.clientEn || project.client,
+    role: project.roleEn || project.role,
+    videos: Array.isArray(project.videos)
+      ? project.videos.map((v) => ({
+          ...v,
+          title: v.titleEn || v.title,
+        }))
+      : project.videos,
+  };
+}

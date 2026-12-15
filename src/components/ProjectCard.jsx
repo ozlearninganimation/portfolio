@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Play, Layers } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function ProjectCard({ project, index, onSelect }) {
+  const { t } = useLanguage();
   const cardRef = useRef(null);
   const videoRef = useRef(null);
   const rectRef = useRef(null);
@@ -85,7 +87,7 @@ export default function ProjectCard({ project, index, onSelect }) {
       onMouseMove={handleMouseMove}
       role="button"
       tabIndex={0}
-      aria-label={`Xem dự án ${project.title}`}
+      aria-label={t.grid.viewProjectAria(project.title)}
       data-cursor="play"
     >
       <div className="project-card-thumb">
@@ -116,7 +118,7 @@ export default function ProjectCard({ project, index, onSelect }) {
         {multiCount > 1 && (
           <span className="card-multi-badge">
             <Layers size={12} aria-hidden="true" />
-            <span>{multiCount} video</span>
+            <span>{t.grid.multiVideos(multiCount)}</span>
           </span>
         )}
 

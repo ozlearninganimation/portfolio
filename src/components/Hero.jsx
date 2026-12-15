@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ArrowDownRight, ArrowDown } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 import profileData from '../data/profile.json';
 import projectsData from '../data/projects.json';
 import './Hero.css';
@@ -53,6 +54,7 @@ function traceOrganicBlob(ctx, cx, cy, radius, rotation, lobeFactors) {
 }
 
 export default function Hero() {
+  const { lang, t } = useLanguage();
   const sectionRef = useRef(null);
   const inkZoneRef = useRef(null);
   const headlineWrapRef = useRef(null);
@@ -296,7 +298,9 @@ export default function Hero() {
       if (ro) ro.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [lang]);
+
+  const tagline = lang === 'en' ? (profileData.taglineEn || profileData.tagline) : profileData.tagline;
 
   return (
     <section id="home" className="hero-section" ref={sectionRef}>
@@ -313,17 +317,17 @@ export default function Hero() {
         <div className="container hero-content">
           <div className="hero-pill hero-reveal-pill">
             <span className="hero-dot" aria-hidden="true" />
-            <span>Sẵn sàng hợp tác Freelance &amp; Dự án mới</span>
+            <span>{t.hero.pill}</span>
           </div>
 
           <div className="hero-headline-wrap" ref={headlineWrapRef}>
             <h1 className="hero-headline hero-headline-base">
               <span className="hero-line">
-                <span className="hero-line-inner hero-line-1">Kể câu chuyện qua từng</span>
+                <span className="hero-line-inner hero-line-1">{t.hero.line1}</span>
               </span>
               <span className="hero-line">
                 <span className="hero-line-inner hero-line-2">
-                  <span className="editorial-italic">Chuyển động 2D</span> &amp; Motion
+                  <span className="editorial-italic">{t.hero.line2Italic}</span> {t.hero.line2Rest}
                 </span>
               </span>
             </h1>
@@ -334,18 +338,18 @@ export default function Hero() {
               aria-hidden="true"
             >
               <span className="hero-line">
-                <span className="hero-line-inner hero-line-1">Kể câu chuyện qua từng</span>
+                <span className="hero-line-inner hero-line-1">{t.hero.line1}</span>
               </span>
               <span className="hero-line">
                 <span className="hero-line-inner hero-line-2">
-                  <span className="editorial-italic-inverted">Chuyển động 2D</span> &amp; Motion
+                  <span className="editorial-italic-inverted">{t.hero.line2Italic}</span> {t.hero.line2Rest}
                 </span>
               </span>
             </div>
           </div>
 
           <p className="hero-tagline">
-            {profileData.tagline}
+            {tagline}
           </p>
 
           <div className="hero-actions">
@@ -354,7 +358,7 @@ export default function Hero() {
               className="btn-primary-hero"
               data-cursor="pointer"
             >
-              <span>Khám phá sản phẩm</span>
+              <span>{t.hero.ctaPrimary}</span>
               <ArrowDownRight size={18} aria-hidden="true" />
             </a>
 
@@ -363,7 +367,7 @@ export default function Hero() {
               className="btn-secondary-hero"
               data-cursor="pointer"
             >
-              <span>Liên hệ hợp tác</span>
+              <span>{t.hero.ctaSecondary}</span>
             </a>
           </div>
         </div>
@@ -372,11 +376,11 @@ export default function Hero() {
       <div className="container">
         <div className="hero-editorial-footer">
           <div className="hero-meta-item">
-            <span className="hero-meta-label">Chuyên môn</span>
-            <span className="hero-meta-val">Motion Graphics · 2D Animation · Video Editing</span>
+            <span className="hero-meta-label">{t.hero.metaLabel}</span>
+            <span className="hero-meta-val">{t.hero.metaVal}</span>
           </div>
           <a href="#showcase" className="hero-scroll-cue" data-cursor="pointer">
-            <span>Cuộn để xem {projectsData.length} sản phẩm</span>
+            <span>{t.hero.scrollCue(projectsData.length)}</span>
             <span className="scroll-arrow-circle" aria-hidden="true">
               <ArrowDown size={14} />
             </span>

@@ -1,22 +1,27 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 import projectsData from '../data/projects.json';
 import './HorizontalCarousel.css';
 
-const featuredProjects = projectsData.filter((p) => p.featured);
-const COUNT = featuredProjects.length;
+const DEFAULT_FEATURED = projectsData.filter((p) => p.featured);
+const COUNT = DEFAULT_FEATURED.length;
 
-// 3x cloned ring for seamless infinite scrolling in both directions
-const loopedItems = [0, 1, 2].flatMap((copyIdx) =>
-  featuredProjects.map((project, origIdx) => ({
-    ...project,
-    _copyIdx: copyIdx,
-    _origIdx: origIdx,
-    _renderKey: `${copyIdx}-${project.id}`,
-  }))
-);
-
-export default function HorizontalCarousel({ onSelectProject }) {
+export default function HorizontalCarousel({ projects = projectsData, onSelectProject }) {
+  const { t } = useLanguage();
+  const featuredProjects = useMemo(() => projects.filter((p) => p.featured), [projects]);
+  const loopedItems = useMemo(
+    () =>
+      [0, 1, 2].flatMap((copyIdx) =>
+        featuredProjects.map((project, origIdx) => ({
+          ...project,
+          _copyIdx: copyIdx,
+          _origIdx: origIdx,
+          _renderKey: `${copyIdx}-${project.id}`,
+        }))
+      ),
+    [featuredProjects]
+  );
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
   const cardRefs = useRef([]);
@@ -361,14 +366,14 @@ export default function HorizontalCarousel({ onSelectProject }) {
       <div className="container">
         <div className="carousel-header">
           <div>
-            <span className="section-tag">Dự Án Nổi Bật</span>
+            <span className="section-tag">{t.showcase.tag}</span>
             <h2 className="section-title">
-              Selected <span className="editorial-italic">Showcase</span>
+              {t.showcase.titleStart} <span className="editorial-italic">{t.showcase.titleItalic}</span>
             </h2>
           </div>
 
           <div className="showcase-controls">
-            <div className="odometer-wrap" aria-live="polite" aria-label={`Dự án ${activeIndex + 1} trên ${COUNT}`}>
+            <div className="odometer-wrap" aria-live="polite" aria-label={t.showcase.counterAria(activeIndex + 1, COUNT)}>
               <div className="odometer-window">
                 <div
                   className="odometer-reel"
@@ -390,7 +395,7 @@ export default function HorizontalCarousel({ onSelectProject }) {
                 type="button"
                 className="showcase-arrow-btn"
                 onClick={() => stepCarousel(-1)}
-                aria-label="Dự án trước"
+                aria-label={t.showcase.prevAria}
                 data-cursor="pointer"
               >
                 <ArrowLeft size={18} />
@@ -399,7 +404,7 @@ export default function HorizontalCarousel({ onSelectProject }) {
                 type="button"
                 className="showcase-arrow-btn"
                 onClick={() => stepCarousel(1)}
-                aria-label="Dự án kế tiếp"
+                aria-label={t.showcase.nextAria}
                 data-cursor="pointer"
               >
                 <ArrowRight size={18} />
@@ -493,7 +498,7 @@ export default function HorizontalCarousel({ onSelectProject }) {
               onClick={() => onSelectProject(activeItem)}
               data-cursor="pointer"
             >
-              <span>Xem: {activeItem.title}</span>
+              <span>{t.showcase.openPrefix} {activeItem.title}</span>
               <ArrowUpRight size={15} />
             </button>
           )}

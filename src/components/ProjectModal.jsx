@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { X, Play, ArrowLeft, ArrowRight } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 import './ProjectModal.css';
 
 export default function ProjectModal({ project, projects = [], onSelectProject, onClose }) {
+  const { t } = useLanguage();
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
 
   const currentIdx = projects.findIndex((p) => p.id === project?.id);
@@ -62,7 +64,7 @@ export default function ProjectModal({ project, projects = [], onSelectProject, 
             type="button"
             className="modal-close-btn"
             onClick={onClose}
-            aria-label="Đóng cửa sổ dự án"
+            aria-label={t.modal.closeAria}
             data-cursor="pointer"
           >
             <X size={18} />
@@ -90,7 +92,7 @@ export default function ProjectModal({ project, projects = [], onSelectProject, 
 
         {videoList && videoList.length > 1 && (
           <div className="modal-video-switcher">
-            <span className="switcher-label">Danh sách video ({videoList.length}):</span>
+            <span className="switcher-label">{t.modal.playlistLabel(videoList.length)}</span>
             <div className="switcher-pills">
               {videoList.map((vid, idx) => (
                 <button
@@ -119,23 +121,23 @@ export default function ProjectModal({ project, projects = [], onSelectProject, 
             <div className="modal-sidebar">
               {project.client && (
                 <div className="sidebar-info-block">
-                  <span className="info-label">Khách hàng / Dự án</span>
+                  <span className="info-label">{t.modal.clientLabel}</span>
                   <span className="info-value">{project.client}</span>
                 </div>
               )}
 
               {project.role && (
                 <div className="sidebar-info-block">
-                  <span className="info-label">Vai trò chính</span>
+                  <span className="info-label">{t.modal.roleLabel}</span>
                   <span className="info-value">{project.role}</span>
                 </div>
               )}
 
               <div className="sidebar-info-block">
-                <span className="info-label">Công cụ thực hiện</span>
+                <span className="info-label">{t.modal.toolsLabel}</span>
                 <div className="modal-tools-list">
-                  {project.tools.map((t, idx) => (
-                    <span key={idx} className="badge">{t}</span>
+                  {project.tools.map((tool, idx) => (
+                    <span key={idx} className="badge">{tool}</span>
                   ))}
                 </div>
               </div>
@@ -153,7 +155,7 @@ export default function ProjectModal({ project, projects = [], onSelectProject, 
             >
               <ArrowLeft size={16} aria-hidden="true" />
               <div className="case-nav-text">
-                <span className="case-nav-dir">Dự án trước</span>
+                <span className="case-nav-dir">{t.modal.prevProject}</span>
                 <span className="case-nav-title">{prevProject.title}</span>
               </div>
             </button>
@@ -165,7 +167,7 @@ export default function ProjectModal({ project, projects = [], onSelectProject, 
               data-cursor="pointer"
             >
               <div className="case-nav-text">
-                <span className="case-nav-dir">Dự án kế tiếp</span>
+                <span className="case-nav-dir">{t.modal.nextProject}</span>
                 <span className="case-nav-title">{nextProject.title}</span>
               </div>
               <ArrowRight size={16} aria-hidden="true" />

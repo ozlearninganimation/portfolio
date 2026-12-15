@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
+import { localizeProject } from './i18n/translations';
 import CustomCursor from './components/CustomCursor';
 import Header from './components/Header';
 import Hero from './components/Hero';
@@ -10,8 +12,23 @@ import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import projectsData from './data/projects.json';
 
-export default function App() {
-  const [selectedProject, setSelectedProject] = useState(null);
+function PortfolioContent() {
+  const { lang } = useLanguage();
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
+
+  const localizedProjects = useMemo(
+    () => projectsData.map((p) => localizeProject(p, lang)),
+    [lang]
+  );
+
+  const selectedProject = useMemo(
+    () => localizedProjects.find((p) => p.id === selectedProjectId) || null,
+    [localizedProjects, selectedProjectId]
+  );
+
+  const handleSelectProject = (project) => {
+    setSelectedProjectId(project ? project.id : null);
+  };
 
   return (
     <div className="app-container">
@@ -22,9 +39,15 @@ export default function App() {
       <main>
         <Hero />
 
-        <HorizontalCarousel onSelectProject={setSelectedProject} />
+        <HorizontalCarousel
+          projects={localizedProjects}
+          onSelectProject={handleSelectProject}
+        />
 
-        <PortfolioGrid onSelectProject={setSelectedProject} />
+        <PortfolioGrid
+          projects={localizedProjects}
+          onSelectProject={handleSelectProject}
+        />
 
         <AboutSection />
 
@@ -36,11 +59,19 @@ export default function App() {
       {selectedProject && (
         <ProjectModal
           project={selectedProject}
-          projects={projectsData}
-          onSelectProject={setSelectedProject}
-          onClose={() => setSelectedProject(null)}
+          projects={localizedProjects}
+          onSelectProject={handleSelectProject}
+          onClose={() => setSelectedProjectId(null)}
         />
       )}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <PortfolioContent />
+    </LanguageProvider>
   );
 }

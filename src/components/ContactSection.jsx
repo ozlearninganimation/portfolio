@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { Copy, Check, ExternalLink } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 import profileData from '../data/profile.json';
 import './Sections.css';
 
 export default function ContactSection() {
+  const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = () => {
@@ -16,14 +18,14 @@ export default function ContactSection() {
     <section id="contact" className="contact-section">
       <div className="container">
         <div className="contact-box">
-          <span className="section-tag">Liên Hệ Hợp Tác</span>
+          <span className="section-tag">{t.contact.tag}</span>
           <h2 className="contact-headline">
-            Bạn có dự án Animation mới? <br className="desktop-br" />
-            <span className="editorial-italic">Hãy cùng tạo nên chuyển động ấn tượng!</span>
+            {t.contact.headline1} <br className="desktop-br" />
+            <span className="editorial-italic">{t.contact.headline2}</span>
           </h2>
 
           <p className="contact-desc">
-            Tôi luôn sẵn sàng cho các dự án Freelance, hợp tác Studio hoặc vị trí Motion Graphic Designer.
+            {t.contact.desc}
           </p>
 
           <button
@@ -35,11 +37,11 @@ export default function ContactSection() {
             <span className="email-address">{profileData.email}</span>
             {copied ? (
               <span className="badge badge-primary">
-                <Check size={14} aria-hidden="true" /> Đã sao chép!
+                <Check size={14} aria-hidden="true" /> {t.contact.copied}
               </span>
             ) : (
               <span className="badge">
-                <Copy size={14} aria-hidden="true" /> Sao chép Email
+                <Copy size={14} aria-hidden="true" /> {t.contact.copyEmail}
               </span>
             )}
           </button>

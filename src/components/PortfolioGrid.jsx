@@ -1,34 +1,35 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useLanguage } from '../i18n/LanguageContext';
 import projectsData from '../data/projects.json';
 import ProjectCard from './ProjectCard';
 import './PortfolioGrid.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CATEGORIES = [
-  { id: 'All', label: 'Tất cả' },
-  { id: 'Motion Graphics', label: 'Motion Graphics' },
-  { id: '2D Animation', label: '2D Animation' },
-  { id: 'Video Editing', label: 'Video Editing' },
-];
-
-export default function PortfolioGrid({ onSelectProject }) {
+export default function PortfolioGrid({ projects = projectsData, onSelectProject }) {
+  const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('All');
   const gridRef = useRef(null);
   const hasMountedRef = useRef(false);
 
+  const categories = [
+    { id: 'All', label: t.grid.filterAll },
+    { id: 'Motion Graphics', label: 'Motion Graphics' },
+    { id: '2D Animation', label: '2D Animation' },
+    { id: 'Video Editing', label: 'Video Editing' },
+  ];
+
   const filteredProjects = activeCategory === 'All'
-    ? projectsData
-    : projectsData.filter((p) => p.category === activeCategory);
+    ? projects
+    : projects.filter((p) => p.category === activeCategory);
 
   const getCount = (catId) =>
     catId === 'All'
-      ? projectsData.length
-      : projectsData.filter((p) => p.category === catId).length;
+      ? projects.length
+      : projects.filter((p) => p.category === catId).length;
 
-  // Staggered reveal on initial scroll & smooth re-stagger on category switch
   useEffect(() => {
     if (!gridRef.current) return;
 
@@ -75,14 +76,14 @@ export default function PortfolioGrid({ onSelectProject }) {
       <div className="container">
         <div className="portfolio-header">
           <div className="portfolio-header-left">
-            <span className="section-tag">Bộ Sưu Tập Sản Phẩm</span>
+            <span className="section-tag">{t.grid.tag}</span>
             <h2 className="section-title">
-              Kho lưu trữ <span className="editorial-italic">tác phẩm</span>
+              {t.grid.titleStart} <span className="editorial-italic">{t.grid.titleItalic}</span>
             </h2>
           </div>
 
-          <div className="filter-pills" role="tablist" aria-label="Lọc theo danh mục sản phẩm">
-            {CATEGORIES.map((cat) => {
+          <div className="filter-pills" role="tablist" aria-label={t.grid.filterAria}>
+            {categories.map((cat) => {
               const isActive = activeCategory === cat.id;
               return (
                 <button

@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '../i18n/LanguageContext';
 import './CustomCursor.css';
 
 export default function CustomCursor() {
+  const { t } = useLanguage();
   const dotRef = useRef(null);
   const circleRef = useRef(null);
   const tailRef = useRef(null);
@@ -122,14 +124,14 @@ export default function CustomCursor() {
     <>
       <div ref={dotRef} className="custom-cursor-dot" aria-hidden="true" />
       <div ref={circleRef} className={circleClass} aria-hidden="true">
-        {cursorState === 'drag' && <span className="cursor-text">KÉO</span>}
+        {cursorState === 'drag' && <span className="cursor-text">{t.cursor.drag}</span>}
       </div>
       <div
         ref={tailRef}
         className={`custom-cursor-tail ${isProjectHover ? 'is-visible' : ''}`}
         aria-hidden="true"
       >
-        <span className="cursor-tail-pill">Xem dự án</span>
+        <span className="cursor-tail-pill">{t.cursor.viewProject}</span>
       </div>
     </>
   );
