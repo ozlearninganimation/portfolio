@@ -154,7 +154,7 @@
     "clientEn": "EUP Group (Todaii Japanese)",
     "role": "Motion Graphic Designer & 2D Animator",
     "tools": ["After Effects", "Illustrator"],
-    "featured": false,
+    "featured": true,
     "year": "2025"
   },
   {
@@ -239,7 +239,7 @@
     "clientEn": "MODO",
     "role": "Motion Graphic Designer",
     "tools": ["After Effects", "Illustrator"],
-    "featured": true,
+    "featured": false,
     "year": "2021"
   }
 ]
