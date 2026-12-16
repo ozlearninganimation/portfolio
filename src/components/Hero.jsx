@@ -23,7 +23,7 @@ function createOrganicDrop(x, y, vx, vy, isSatellite = false) {
     rotation: Math.random() * Math.PI * 2,
     lobeFactors,
     bornAt: performance.now(),
-    life: isSatellite ? 900 + Math.random() * 320 : 1280 + Math.random() * 400,
+    life: isSatellite ? 1750 + Math.random() * 550 : 2500 + Math.random() * 750,
     isSatellite,
   };
 }
@@ -182,8 +182,8 @@ export default function Hero() {
         d.vx *= 0.93;
         d.vy *= 0.93;
 
-        const fadeIn = Math.min(1, t / 0.1);
-        const fadeOut = Math.pow(1 - t, 1.45);
+        const fadeIn = Math.min(1, t / 0.08);
+        const fadeOut = Math.pow(1 - t, 1.15);
         const alpha = fadeIn * fadeOut;
 
         // 1. Fast software-free radial gradient blob (GPU CSS blur applied once on canvas)
@@ -272,8 +272,8 @@ export default function Hero() {
         if (dist >= 22 || Math.random() < 0.4) {
           drops.push(createOrganicDrop(x, y, dx, dy, true));
         }
-        if (drops.length > 34) {
-          drops.splice(0, drops.length - 34);
+        if (drops.length > 70) {
+          drops.splice(0, drops.length - 70);
         }
         lastX = x;
         lastY = y;

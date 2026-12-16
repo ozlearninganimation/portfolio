@@ -158,6 +158,23 @@
     "year": "2025"
   },
   {
+    "id": "lau-thai-ume-tiktok-edit",
+    "title": "Lẩu Thái Ume – TikTok Comedy & VFX Edit",
+    "titleEn": "Thai Umee Hotpot – TikTok Comedy & VFX Edit",
+    "category": "Video Editing",
+    "hoverPreview": "/images/projects/13-lau-thai-ume-editing.jpg",
+    "previewVideo": "/previews/13-lau-thai-ume-editing.mp4",
+    "videoUrl": "https://www.youtube.com/embed/QWG3va5ac6s",
+    "description": "Video TikTok dọc (9:16) quảng bá nhà hàng Lẩu Thái Ume theo phong cách tình huống hài hước. Kết hợp nhịp cắt dựng nhanh bắt trend, tracking hiệu ứng VFX hoạt hình vui nhộn theo biểu cảm khuôn mặt và phụ đề sinh động.",
+    "descriptionEn": "Vertical 9:16 TikTok comedy promo edit for Thai Umee Hotpot, combining snappy trend-driven pacing, playful cartoon VFX face-tracking overlays, and crisp kinetic subtitles.",
+    "client": "Nhà hàng Lẩu Thái Ume",
+    "clientEn": "Thai Umee Hotpot",
+    "role": "Video Editor",
+    "tools": ["Premiere Pro", "After Effects"],
+    "featured": false,
+    "year": "2025"
+  },
+  {
     "id": "wallpaper-app-subscription",
     "title": "4K Wallpaper App – Subscription Promo",
     "titleEn": "4K Wallpaper App – Subscription Promo",
@@ -224,22 +241,5 @@
     "tools": ["After Effects", "Illustrator"],
     "featured": true,
     "year": "2021"
-  },
-  {
-    "id": "2vet-corporate-explainer",
-    "title": "2Vet Animal Hospital – Corporate Explainer",
-    "titleEn": "2Vet Animal Hospital – Corporate Explainer",
-    "category": "Motion Graphics",
-    "hoverPreview": "/images/projects/06-2vet-explainer-motion.jpg",
-    "previewVideo": "/previews/06-2vet-explainer-motion.mp4",
-    "videoUrl": "https://www.youtube.com/embed/8BeP-4uggMs",
-    "description": "TVC Motion Graphics giới thiệu hệ sinh thái dịch vụ của Bệnh viện thú y 2Vet (khám chữa bệnh, spa, khách sạn thú cưng, pet shop) theo phong cách minh họa phẳng thân thiện, ấm áp.",
-    "descriptionEn": "Corporate motion graphic explainer introducing 2Vet Animal Hospital's full service ecosystem (veterinary clinic, pet spa, pet hotel, and pet shop) in a warm, approachable flat illustration style.",
-    "client": "Hệ thống Bệnh viện thú y 2Vet",
-    "clientEn": "2Vet Animal Hospital System",
-    "role": "Motion Graphic Designer",
-    "tools": ["After Effects", "Illustrator"],
-    "featured": false,
-    "year": "2019"
   }
 ]
