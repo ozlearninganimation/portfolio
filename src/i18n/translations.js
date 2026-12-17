@@ -41,6 +41,9 @@ export const translations = {
     },
     modal: {
       closeAria: 'Đóng cửa sổ dự án',
+      copyLink: 'Sao chép link',
+      linkCopied: 'Đã sao chép!',
+      copyLinkAria: 'Sao chép đường dẫn dự án này',
       playlistLabel: (count) => `Danh sách video (${count}):`,
       clientLabel: 'Khách hàng / Dự án',
       roleLabel: 'Vai trò chính',
@@ -115,6 +118,9 @@ export const translations = {
     },
     modal: {
       closeAria: 'Close project modal',
+      copyLink: 'Copy Link',
+      linkCopied: 'Copied!',
+      copyLinkAria: 'Copy direct link to this project',
       playlistLabel: (count) => `Video playlist (${count}):`,
       clientLabel: 'Client / Project',
       roleLabel: 'Primary Role',

@@ -16,7 +16,6 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = translations[lang].pageTitle;
     try {
       window.localStorage.setItem(STORAGE_KEY, lang);
     } catch {

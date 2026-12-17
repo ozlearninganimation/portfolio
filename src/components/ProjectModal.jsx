@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { X, Play, ArrowLeft, ArrowRight } from 'lucide-react';
+import { X, Play, ArrowLeft, ArrowRight, Link2, Check } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import './ProjectModal.css';
 
 export default function ProjectModal({ project, projects = [], onSelectProject, onClose }) {
   const { t } = useLanguage();
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+  const [linkCopied, setLinkCopied] = useState(false);
 
   const currentIdx = projects.findIndex((p) => p.id === project?.id);
   const canNavigate = currentIdx !== -1 && projects.length > 1 && typeof onSelectProject === 'function';
@@ -18,7 +19,17 @@ export default function ProjectModal({ project, projects = [], onSelectProject, 
 
   useEffect(() => {
     setActiveVideoIndex(0);
+    setLinkCopied(false);
   }, [project?.id]);
+
+  const handleCopyProjectLink = () => {
+    const shareUrl = `${window.location.origin}/project/${project.id}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(shareUrl).catch(() => {});
+    }
+    setLinkCopied(true);
+    setTimeout(() => setLinkCopied(false), 2200);
+  };
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -60,15 +71,28 @@ export default function ProjectModal({ project, projects = [], onSelectProject, 
             <span className="badge">{project.year}</span>
           </div>
 
-          <button
-            type="button"
-            className="modal-close-btn"
-            onClick={onClose}
-            aria-label={t.modal.closeAria}
-            data-cursor="pointer"
-          >
-            <X size={18} />
-          </button>
+          <div className="modal-top-right">
+            <button
+              type="button"
+              className={`modal-copy-link-btn ${linkCopied ? 'is-copied' : ''}`}
+              onClick={handleCopyProjectLink}
+              aria-label={t.modal.copyLinkAria}
+              data-cursor="pointer"
+            >
+              {linkCopied ? <Check size={14} aria-hidden="true" /> : <Link2 size={14} aria-hidden="true" />}
+              <span>{linkCopied ? t.modal.linkCopied : t.modal.copyLink}</span>
+            </button>
+
+            <button
+              type="button"
+              className="modal-close-btn"
+              onClick={onClose}
+              aria-label={t.modal.closeAria}
+              data-cursor="pointer"
+            >
+              <X size={18} />
+            </button>
+          </div>
         </div>
 
         <div className="modal-video-wrapper">
