@@ -29,7 +29,7 @@ Entry point: [AGENTS.md](AGENTS.md). Repeatable project pipeline: [workflows/add
 
 ### External & Untracked
 - `videos/` — gitignored raw `.mp4` sources (`2D Animation/`, `Editting/`, `Motion Graphic/`) + `Profile_ENG.pdf`.
-- `E:\portfolio-screenshots\` — standalone Full-HD frame exports organized by project outside this repository.
+- `F:\portfolio-screenshots\` — standalone Full-HD frame exports organized by project outside this repository.
 - YouTube playlist (`PL1U8PQfCJVMCFaHsC7txDBeCIOvHmDyXz`) — hosts full playback videos embedded in `projects.json`.
 - GitHub `origin/main` → Vercel — automatic production deployment on push.
 

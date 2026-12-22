@@ -16,7 +16,7 @@ Do NOT load `_archive/`, unrelated UI components, or binary video files into con
 3. **Generate web media with `ffmpeg` from the repo root:**
    - **Cover (`1920×1080` JPG):** extract a sharp, representative keyframe → `public/images/projects/NN-slug.jpg`.
    - **Hover preview (`30fps` silent H.264 MP4):** cut a short highlight clip (`-an -r 30 -c:v libx264 -pix_fmt yuv420p -movflags +faststart`, light target size) → `public/previews/NN-slug.mp4`.
-   - **Optional external screenshots (when requested):** export 5–10 Full-HD frames (or 3–4 per video for a multi-video series) into `E:\portfolio-screenshots\NN_Project-Name\` (outside git).
+   - **Optional external screenshots (when requested):** export 5–10 Full-HD frames (or 3–4 per video for a multi-video series) into `F:\portfolio-screenshots\NN_Project-Name\` (outside git).
 4. **Update `src/data/projects.json`:**
    - Insert the new entry in reverse-chronological order (newest `year` first).
    - Required fields: `id`, `title`, `titleEn`, `category` (must match an existing category handled in `src/i18n/translations.js`: `"Motion Graphics"`, `"2D Animation"`, or `"Video Editing"`), `hoverPreview`, `previewVideo`, `videoUrl`, `description`, `descriptionEn`, `client`, `clientEn`, `role`, `tools`, `featured`, `year`.
@@ -28,7 +28,7 @@ Do NOT load `_archive/`, unrelated UI components, or binary video files into con
 - Cover image → `public/images/projects/`
 - Hover preview clip → `public/previews/`
 - Updated bilingual catalog → `src/data/projects.json`
-- Optional standalone frames → `E:\portfolio-screenshots\` (outside repo)
+- Optional standalone frames → `F:\portfolio-screenshots\` (outside repo)
 
 ## Check
 1. Run `npm.cmd run build` from the repo root — must exit `0` with no errors.
